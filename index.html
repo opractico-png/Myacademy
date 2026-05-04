@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Gestão de Presenças | Seg + Qui | Pagamento Mensal</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+    }
+    body {
+      background: #eef2f7;
+      margin: 0;
+      padding: 24px 20px;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .card {
+      background: white;
+      border-radius: 28px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.05), 0 2px 6px rgba(0,0,0,0.03);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      transition: all 0.2s;
+    }
+    h1, h2, h3 {
+      margin-top: 0;
+      font-weight: 600;
+      letter-spacing: -0.3px;
+    }
+    h1 {
+      font-size: 1.9rem;
+      background: linear-gradient(135deg, #1e2b3c, #0f4c5f);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-size: 1.4rem;
+      border-left: 5px solid #2c7da0;
+      padding-left: 14px;
+      margin: 0 0 16px 0;
+      color: #1f5068;
+    }
+    .flex-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      align-items: flex-end;
+      margin-bottom: 20px;
+    }
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 180px;
+    }
+    .input-group label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2c3e4e;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+    input, select, button {
+      padding: 10px 14px;
+      border-radius: 60px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      background: white;
+      transition: 0.2s;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: #2c7da0;
+      box-shadow: 0 0 0 3px rgba(44,125,160,0.2);
+    }
+    button {
+      background: #1e566b;
+      color: white;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    button:hover {
+      background: #0f3e4f;
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: #3b82b6;
+    }
+    .btn-secondary:hover {
+      background: #256fa0;
+    }
+    .btn-outline {
+      background: #f8fafc;
+      color: #1e566b;
+      border: 1px solid #cbd5e1;
+    }
+    .btn-outline:hover {
+      background: #e6edf4;
+      transform: none;
+    }
+    .danger-btn {
+      background: none;
+      color: #b91c1c;
+      box-shadow: none;
+      border: 1px solid #fecaca;
+      background: #fff5f5;
+    }
+    .danger-btn:hover {
+      background: #fee2e2;
+      color: #991b1b;
+      transform: none;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+    }
+    th {
+      background: #1e3a4b;
+      color: white;
+      font-weight: 600;
+      padding: 14px 8px;
+      font-size: 0.85rem;
+    }
+    td {
+      background: white;
+      padding: 12px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+    tr:hover td {
+      background: #f9fbfd;
+    }
+    .attend-badge {
+      font-weight: 700;
+      background: #eef2ff;
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 40px;
+      font-size: 0.85rem;
+      color: #1e3a4b;
+    }
+    .btn-icon {
+      background: #eef2ff;
+      border: none;
+      padding: 6px 12px;
+      margin: 0 3px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      border-radius: 40px;
+      color: #0f3b4c;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .btn-icon:hover {
+      background: #d9e5f0;
+    }
+    .btn-icon:active {
+      transform: scale(0.96);
+    }
+    .checkbox-custom {
+      width: 20px;
+      height: 20px;
+      cursor: pointer;
+      accent-color: #1e566b;
+      transform: scale(1.1);
+    }
+    .relatorio-box {
+      background: #f1f5f9;
+      border-radius: 24px;
+      padding: 18px 20px;
+      margin-top: 16px;
+      border-left: 6px solid #2c7da0;
+    }
+    .student-report {
+      background: white;
+      border-radius: 20px;
+      padding: 12px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+    .student-report strong {
+      font-size: 1.1rem;
+      color: #0f2e3b;
+    }
+    .badge-paid {
+      background: #d1fae5;
+      color: #065f46;
+      padding: 4px 12px;
+      border-radius: 60px;
+      font-weight: 600;
+    }
+    .badge-unpaid {
+      background: #fee2e2;
+      color: #991b1b;
+      padding: 4px 12px;
+      border-radius: 60px;
+      font-weight: 600;
+    }
+    .info-max {
+      font-size: 0.7rem;
+      color: #4b6a7c;
+      margin-left: 6px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 35px;
+      font-size: 0.75rem;
+      color: #6c86a3;
+    }
+    @media (max-width: 720px) {
+      body { padding: 16px; }
+      .flex-row { flex-direction: column; align-items: stretch; }
+      td, th { font-size: 0.8rem; padding: 8px 4px; }
+      .btn-icon { padding: 4px 8px; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="card">
+    <h1>📘 Controle de Presenças</h1>
+    <p style="color: #2c5a6e;">Aulas às <strong>segundas e quintas-feiras</strong> · Controle mensal de faltas e pagamento</p>
+  </div>
+
+  <!-- ADICIONAR ALUNO -->
+  <div class="card">
+    <h2>➕ Adicionar aluno</h2>
+    <div class="flex-row">
+      <div class="input-group" style="flex:2">
+        <label>Nome completo</label>
+        <input type="text" id="novoNomeAluno" placeholder="Ex: Ana Beatriz Campos" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label>&nbsp;</label>
+        <button id="btnAdicionarAluno">Adicionar aluno</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SELEÇÃO MÊS / ANO -->
+  <div class="card">
+    <h2>📅 Período letivo</h2>
+    <div class="flex-row">
+      <div class="input-group">
+        <label>Mês</label>
+        <select id="mesSelecionado"></select>
+      </div>
+      <div class="input-group">
+        <label>Ano</label>
+        <select id="anoSelecionado"></select>
+      </div>
+      <div class="input-group">
+        <label>&nbsp;</label>
+        <button id="atualizarPeriodo" class="btn-secondary">Atualizar tabela</button>
+      </div>
+    </div>
+    <p style="font-size: 0.8rem; margin-top: 8px; background: #e9f0f5; padding: 6px 12px; border-radius: 30px;">
+      📆 <strong>Máximo de aulas por mês:</strong> <span id="maxAulasPreview">--</span> (Segundas + Quintas)
+    </p>
+  </div>
+
+  <!-- TABELA DE PRESENÇAS + PAGAMENTO -->
+  <div class="card">
+    <h2>📋 Marcação diária</h2>
+    <div style="overflow-x: auto;">
+      <table id="tabelaPresencas">
+        <thead>
+          <tr><th>Aluno</th><th>Presenças no mês</th><th>Ações (±)</th><th>Pagou mensalidade</th><th>Remover</th></tr>
+        </thead>
+        <tbody id="tbodyAlunos">
+          <tr><td colspan="5" style="text-align:center;">Nenhum aluno cadastrado</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RELATÓRIO MENSAL -->
+  <div class="card">
+    <h2>📄 Relatório mensal</h2>
+    <button id="gerarRelatorioBtn" style="background: #2c7da0;">📊 Gerar relatório detalhado</button>
+    <div id="relatorioContainer" class="relatorio-box" style="margin-top: 20px;">
+      <span style="color:#6b7280;">Clique em "Gerar relatório" para ver faltas, presenças e status de pagamento.</span>
+    </div>
+  </div>
+  <footer>✔️ Dados salvos automaticamente no navegador. Presenças limitadas ao total de segundas+quintas do mês/ano.</footer>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  //  CONFIGURAÇÕES GLOBAIS
+  // --------------------------------------------------------------
+  const STORAGE_KEY = "controle_presencas_v2";
+  let alunos = [];           // cada aluno: { nome: string, history: { "2025-02": { presencas: number, pagou: boolean } } }
+
+  // meses português
+  const mesesNomes = [
+    "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+    "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro"
+  ];
+
+  let anoAtual = new Date().getFullYear();
+  let mesAtual = new Date().getMonth();    // 0-index
+
+  // DOM elements
+  const mesSelect = document.getElementById("mesSelecionado");
+  const anoSelect = document.getElementById("anoSelecionado");
+  const btnAddAluno = document.getElementById("btnAdicionarAluno");
+  const novoNomeInput = document.getElementById("novoNomeAluno");
+  const tbody = document.getElementById("tbodyAlunos");
+  const atualizarPeriodoBtn = document.getElementById("atualizarPeriodo");
+  const gerarRelatorioBtn = document.getElementById("gerarRelatorioBtn");
+  const maxAulasPreviewSpan = document.getElementById("maxAulasPreview");
+
+  // --------------------------------------------------------------
+  //  FUNÇÕES AUXILIARES: CONTAGEM DE SEGUNDAS + QUINTAS NO MÊS
+  // --------------------------------------------------------------
+  function contarSegundasQuintas(ano, mesIndex) {
+    // mesIndex: 0 = Janeiro
+    const data = new Date(ano, mesIndex, 1);
+    let count = 0;
+    while (data.getMonth() === mesIndex) {
+      const diaSemana = data.getDay(); // 0 = domingo, 1 = segunda, 4 = quinta
+      if (diaSemana === 1 || diaSemana === 4) { // 1 = Segunda, 4 = Quinta
+        count++;
+      }
+      data.setDate(data.getDate() + 1);
+    }
+    return count;
+  }
+
+  // gerar chave única para o mês/ano (ex: "2025-03")
+  function getChaveMesAno(ano, mesIndex) {
+    const mesFormat = (mesIndex + 1).toString().padStart(2, '0');
+    return `${ano}-${mesFormat}`;
+  }
+
+  // obter dados de frequência de um aluno num determinado período (se não existir, cria default)
+  function obterDadosAlunoPeriodo(aluno, chave) {
+    if (!aluno.history) aluno.history = {};
+    if (!aluno.history[chave]) {
+      aluno.history[chave] = { presencas: 0, pagou: false };
+    }
+    return aluno.history[chave];
+  }
+
+  // --------------------------------------------------------------
+  //  SALVAR / CARREGAR LOCALSTORAGE
+  // --------------------------------------------------------------
+  function salvarDados() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(alunos));
+  }
+
+  function carregarDados() {
+    const dadosRaw = localStorage.getItem(STORAGE_KEY);
+    if (dadosRaw) {
+      try {
+        alunos = JSON.parse(dadosRaw);
+        // garantir que cada aluno tenha propriedade history (migração)
+        alunos.forEach(aluno => {
+          if (!aluno.history) aluno.history = {};
+        });
+      } catch(e) { alunos = []; }
+    }
+    if (!alunos.length) {
+      // aluno exemplo para demonstração
+      alunos = [
+        { nome: "Mariana Souza", history: {} },
+        { nome: "Rafael Lima", history: {} }
+      ];
+      salvarDados();
+    }
+  }
+
+  // --------------------------------------------------------------
+  //  RENDERIZAÇÃO PRINCIPAL (tabela com base no mês/ano selecionados)
+  // --------------------------------------------------------------
+  function renderizarTabela() {
+    const chave = getChaveMesAno(anoAtual, mesAtual);
+    const maxPossivel = contarSegundasQuintas(anoAtual, mesAtual);
+    maxAulasPreviewSpan.innerText = maxPossivel;
+
+    if (!tbody) return;
+    tbody.innerHTML = "";
+
+    if (!alunos.length) {
+      const row = document.createElement("tr");
+      row.innerHTML = `<td colspan="5" style="text-align:center;">🎓 Nenhum aluno. Adicione acima.</td>`;
+      tbody.appendChild(row);
+      return;
+    }
+
+    alunos.forEach((aluno, idx) => {
+      const dados = obterDadosAlunoPeriodo(aluno, chave);
+      const presencasAtuais = dados.presencas;
+      const pagou = dados.pagou;
+
+      const tr = document.createElement("tr");
+
+      // coluna nome
+      const tdNome = document.createElement("td");
+      tdNome.style.fontWeight = "600";
+      tdNome.innerText = aluno.nome;
+      tr.appendChild(tdNome);
+
+      // coluna presenças (atual / max)
+      const tdPresencas = document.createElement("td");
+      tdPresencas.innerHTML = `
+        <span class="attend-badge">${presencasAtuais} / ${maxPossivel}</span>
+        <div class="info-max">${maxPossivel - presencasAtuais} falta(s) restantes</div>
+      `;
+      tr.appendChild(tdPresencas);
+
+      // coluna botoes +/-
+      const tdAcoes = document.createElement("td");
+      const btnMais = document.createElement("button");
+      btnMais.innerText = "+1 Presença";
+      btnMais.className = "btn-icon";
+      btnMais.style.marginRight = "8px";
+      const btnMenos = document.createElement("button");
+      btnMenos.innerText = "-1 Falta";
+      btnMenos.className = "btn-icon";
+      btnMenos.style.background = "#f1f5f9";
+
+      // habilita/desabilita com base nos limites
+      const podeIncrementar = presencasAtuais < maxPossivel;
+      const podeDecrementar = presencasAtuais > 0;
+
+      btnMais.disabled = !podeIncrementar;
+      btnMenos.disabled = !podeDecrementar;
+      if (!podeIncrementar) btnMais.style.opacity = "0.5";
+      if (!podeDecrementar) btnMenos.style.opacity = "0.5";
+
+      btnMais.onclick = (e) => {
+        e.stopPropagation();
+        alterarPresenca(idx, +1, chave, maxPossivel);
+      };
+      btnMenos.onclick = (e) => {
+        e.stopPropagation();
+        alterarPresenca(idx, -1, chave, maxPossivel);
+      };
+      tdAcoes.appendChild(btnMais);
+      tdAcoes.appendChild(btnMenos);
+      tr.appendChild(tdAcoes);
+
+      // coluna pagamento (checkbox)
+      const tdPagamento = document.createElement("td");
+      const checkPag = document.createElement("input");
+      checkPag.type = "checkbox";
+      checkPag.checked = pagou;
+      checkPag.className = "checkbox-custom";
+      checkPag.onclick = (e) => {
+        e.stopPropagation();
+        togglePagamentoAluno(idx, chave);
+      };
+      tdPagamento.appendChild(checkPag);
+      tdPagamento.appendChild(document.createTextNode(" Pago"));
+      tr.appendChild(tdPagamento);
+
+      // coluna remover aluno
+      const tdRemover = document.createElement("td");
+      const btnRemover = document.createElement("button");
+      btnRemover.innerText = "🗑️ Remover";
+      btnRemover.className = "danger-btn";
+      btnRemover.style.padding = "6px 12px";
+      btnRemover.style.borderRadius = "40px";
+      btnRemover.onclick = () => {
+        if (confirm(`Remover ${aluno.nome} permanentemente?`)) {
+          alunos.splice(idx, 1);
+          salvarDados();
+          renderizarTabela();
+        }
+      };
+      tdRemover.appendChild(btnRemover);
+      tr.appendChild(tdRemover);
+
+      tbody.appendChild(tr);
+    });
+  }
+
+  // alterar presença (delta = +1 ou -1)
+  function alterarPresenca(indexAluno, delta, chavePeriodo, maxPossivel) {
+    if (indexAluno < 0 || indexAluno >= alunos.length) return;
+    const aluno = alunos[indexAluno];
+    let dados = aluno.history[chavePeriodo];
+    if (!dados) {
+      dados = { presencas: 0, pagou: false };
+      aluno.history[chavePeriodo] = dados;
+    }
+    let novaPresenca = dados.presencas + delta;
+    if (novaPresenca < 0) novaPresenca = 0;
+    if (novaPresenca > maxPossivel) novaPresenca = maxPossivel;
+    dados.presencas = novaPresenca;
+    salvarDados();
+    renderizarTabela();    // re-render com valores atualizados
+  }
+
+  function togglePagamentoAluno(indexAluno, chavePeriodo) {
+    if (indexAluno < 0 || indexAluno >= alunos.length) return;
+    const aluno = alunos[indexAluno];
+    let dados = aluno.history[chavePeriodo];
+    if (!dados) {
+      dados = { presencas: 0, pagou: false };
+      aluno.history[chavePeriodo] = dados;
+    }
+    dados.pagou = !dados.pagou;
+    salvarDados();
+    renderizarTabela();
+  }
+
+  // ADICIONAR NOVO ALUNO
+  function adicionarAluno(nome) {
+    const nomeTrim = nome.trim();
+    if (nomeTrim === "") {
+      alert("❌ Digite o nome do aluno.");
+      return false;
+    }
+    // evita duplicidade exata (opcional)
+    const existe = alunos.some(a => a.nome.toLowerCase() === nomeTrim.toLowerCase());
+    if (existe) {
+      alert("⚠️ Aluno já está cadastrado com este nome.");
+      return false;
+    }
+    alunos.push({
+      nome: nomeTrim,
+      history: {}
+    });
+    salvarDados();
+    renderizarTabela();
+    return true;
+  }
+
+  // --------------------------------------------------------------
+  //  RELATÓRIO MENSAL DETALHADO (com base no período atual)
+  // --------------------------------------------------------------
+  function gerarRelatorio() {
+    const chave = getChaveMesAno(anoAtual, mesAtual);
+    const maxAulas = contarSegundasQuintas(anoAtual, mesAtual);
+    const mesNome = mesesNomes[mesAtual];
+    const periodoTexto = `${mesNome} / ${anoAtual}`;
+
+    if (!alunos.length) {
+      document.getElementById("relatorioContainer").innerHTML = `<p>📭 Nenhum aluno cadastrado para gerar relatório.</p>`;
+      return;
+    }
+
+    let html = `<h3 style="margin-top:0;">📌 Relatório de frequência - ${periodoTexto}</h3>
+                <p><strong>Total de aulas no mês:</strong> ${maxAulas} (segundas + quintas)</p>`;
+    
+    let totalPagos = 0;
+    let alunosComFaltaAlta = 0;
+    
+    alunos.forEach(aluno => {
+      const dados = obterDadosAlunoPeriodo(aluno, chave);
+      const presencas = dados.presencas;
+      const faltas = maxAulas - presencas;
+      const pagou = dados.pagou;
+      if (pagou) totalPagos++;
+      if (faltas > maxAulas * 0.5 && maxAulas > 0) alunosComFaltaAlta++;
+
+      const percentual = maxAulas > 0 ? ((presencas / maxAulas) * 100).toFixed(1) : 0;
+      const statusPagamento = pagou ? '<span class="badge-paid">✅ PAGO</span>' : '<span class="badge-unpaid">⚠️ NÃO PAGO</span>';
+      
+      html += `
+        <div class="student-report">
+          <div><strong>${escapeHtml(aluno.nome)}</strong></div>
+          <div>📆 Presenças: ${presencas} / ${maxAulas} (${percentual}%)</div>
+          <div>❌ Faltas: ${faltas}</div>
+          <div>💰 ${statusPagamento}</div>
+        </div>
+      `;
+    });
+    
+    html += `<div style="margin-top: 18px; background: #e2e8f0; border-radius: 32px; padding: 12px 16px;">
+               <span>📊 <strong>Resumo:</strong> ${alunos.length} alunos | ${totalPagos} pagaram mensalidade | 
+               ${alunosComFaltaAlta} aluno(s) com faltas acima de 50%</span>
+             </div>`;
+    document.getElementById("relatorioContainer").innerHTML = html;
+  }
+
+  // simples escape para evitar XSS
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // --------------------------------------------------------------
+  //  POPULAR SELECTORES DE MÊS E ANO
+  // --------------------------------------------------------------
+  function popularMeses() {
+    mesSelect.innerHTML = "";
+    mesesNomes.forEach((nome, idx) => {
+      const option = document.createElement("option");
+      option.value = idx;
+      option.textContent = nome;
+      if (idx === mesAtual) option.selected = true;
+      mesSelect.appendChild(option);
+    });
+  }
+
+  function popularAnos() {
+    anoSelect.innerHTML = "";
+    const anoCorrente = new Date().getFullYear();
+    // gerar de 2023 até anoCorrente+3
+    for (let y = anoCorrente - 2; y <= anoCorrente + 3; y++) {
+      const option = document.createElement("option");
+      option.value = y;
+      option.textContent = y;
+      if (y === anoAtual) option.selected = true;
+      anoSelect.appendChild(option);
+    }
+  }
+
+  // atualizar seleção atual com base nos selects e re-renderizar
+  function atualizarPeriodoPelaUI() {
+    mesAtual = parseInt(mesSelect.value, 10);
+    anoAtual = parseInt(anoSelect.value, 10);
+    renderizarTabela();
+  }
+
+  // --------------------------------------------------------------
+  //  INICIALIZAÇÃO E EVENTOS
+  // --------------------------------------------------------------
+  function inicializar() {
+    carregarDados();
+    popularMeses();
+    popularAnos();
+
+    // pegar valores atuais dos selects (já posicionados)
+    mesAtual = parseInt(mesSelect.value, 10);
+    anoAtual = parseInt(anoSelect.value, 10);
+
+    renderizarTabela();
+
+    // Eventos
+    btnAddAluno.addEventListener("click", () => {
+      const nome = novoNomeInput.value;
+      if (adicionarAluno(nome)) {
+        novoNomeInput.value = "";
+        novoNomeInput.focus();
+      }
+    });
+    
+    // tecla Enter no campo nome
+    novoNomeInput.addEventListener("keypress", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        if (adicionarAluno(novoNomeInput.value)) {
+          novoNomeInput.value = "";
+        }
+      }
+    });
+
+    atualizarPeriodoBtn.addEventListener("click", () => {
+      atualizarPeriodoPelaUI();
+    });
+
+    gerarRelatorioBtn.addEventListener("click", () => {
+      gerarRelatorio();
+    });
+
+    // ao trocar mês/ano pelos selects, não atualiza automaticamente? mas o botão é mais intuitivo
+    // ainda assim, atualizar quando mudar a seleção (opcional) para melhor UX
+    mesSelect.addEventListener("change", () => {
+      // somente atualiza UI se quiser, mas para não confundir, fazemos refresh ao confirmar botão
+      // porém forneceremos preview dos máximos
+      const mesTemp = parseInt(mesSelect.value, 10);
+      const anoTemp = parseInt(anoSelect.value, 10);
+      const maxTemp = contarSegundasQuintas(anoTemp, mesTemp);
+      maxAulasPreviewSpan.innerText = maxTemp;
+    });
+    anoSelect.addEventListener("change", () => {
+      const mesTemp = parseInt(mesSelect.value, 10);
+      const anoTemp = parseInt(anoSelect.value, 10);
+      const maxTemp = contarSegundasQuintas(anoTemp, mesTemp);
+      maxAulasPreviewSpan.innerText = maxTemp;
+    });
+    // preview inicial do maximo
+    const maxInicial = contarSegundasQuintas(anoAtual, mesAtual);
+    maxAulasPreviewSpan.innerText = maxInicial;
+  }
+
+  // executar
+  inicializar();
+</script>
+</body>
+</html>
